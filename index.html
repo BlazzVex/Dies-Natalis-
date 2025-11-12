@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dies Natalis ke-XXV | SMAN 1 NGADILUWIH</title>
+    
+    <!-- Google Fonts: Poppins & Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS GLOBAL & RESET --- */
+        :root {
+            --primary-color: #003d7a; /* Biru Tua */
+            --secondary-color: #f4c430; /* Emas/Kuning */
+            --accent-color: #0056b3; /* Biru Sedang */
+            --text-color: #333;
+            --light-bg-color: #f4f4f4;
+            --white-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white-color);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-bg-color);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+
+        /* --- ANIMASI SCROLL --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER HERO --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 61, 122, 0.8), rgba(0, 61, 122, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            color: var(--white-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--white-color);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero .event-name {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .hero .anniversary {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .cta-button:hover {
+            background-color: var(--white-color);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- COUNTDOWN --- */
+        #countdown {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        #countdown h2 {
+            color: var(--white-color);
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-item span {
+            display: block;
+            font-size: 3rem;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+            color: var(--secondary-color);
+        }
+
+        .countdown-item p {
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        /* --- RANGKAIAN ACARA --- */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            text-align: left;
+        }
+
+        .event-card {
+            background: var(--white-color);
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .event-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .event-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .event-card .event-date {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        /* --- TIMELINE SEJARAH --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .timeline-item.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--white-color);
+            border: 4px solid var(--secondary-color);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--white-color);
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-content h3 {
+            color: var(--accent-color);
+        }
+
+        /* --- GALERI --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 50px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+            filter: brightness(0.8);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        footer .social-links a {
+            color: var(--white-color);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media screen and (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero .event-name { font-size: 1.2rem; }
+            
+            .countdown-container { gap: 15px; }
+            .countdown-item span { font-size: 2rem; }
+            .countdown-item p { font-size: 0.8rem; }
+
+            /* Timeline Responsive */
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .right { left: 0%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER HERO ==================== -->
+    <header class="hero">
+        <h1>SMAN 1 NGADILUWIH</h1>
+        <p class="event-name">Dies Natalis</p>
+        <p class="anniversary">Memperingati Jubileum XXV (25 Tahun)</p>
+        <a href="#events" class="cta-button">Lihat Acara</a>
+    </header>
+
+    <main>
+        <!-- ==================== COUNTDOWN ==================== -->
+        <section id="countdown">
+            <div class="container">
+                <h2 class="section-title fade-in">Hitung Mundur Menuju Puncak Acara</h2>
+                <div class="countdown-container fade-in">
+                    <div class="countdown-item">
+                        <span id="days">00</span>
+                        <p>Hari</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <p>Jam</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <p>Menit</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">00</span>
+                        <p>Detik</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== RANGKAIAN ACARA ==================== -->
+        <section id="events">
+            <div class="container">
+                <h2 class="section-title fade-in">Rangkaian Acara</h2>
+                <div class="events-grid">
+                    <div class="event-card fade-in">
+                        <i class="fas fa-running"></i>
+                        <h3>Jalan Sehat Bersama</h3>
+                        <p class="event-date">Minggu, 15 Oktober 2025</p>
+                        <p>Mulai pukul 06.00 WIB. Gerak jalan santai bersama seluruh warga sekolah dan alumni memperingati hari jadi.</p>
+                    </div>
+                    <div class="event-card fade-in">
+                        <i class="fas fa-palette"></i>
+                        <h3>Pameran Seni & Budaya</h3>
+                        <p class="event-date">Senin - Rabu, 16-18 Oktober 2023</p>
+                        <p>Pajang karya terbaik siswa/i dalam bidang seni rupa, fotografi, dan produk kewirausahaan.</p>
+                    </div>
+                    <div class="event-card fade-in">
+                        <i class="fas fa-microphone-alt"></i>
+                        <h3>Malam Pentas Seni</h3>
+                        <p class="event-date">Rabu, 18 Oktober 2023</p>
+                        <p>Puncak acara dengan pertunjukan drama, musik, dan tari dari ekstrakurikuler sekolah.</p>
+                    </div>
+                    <div class="event-card fade-in">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Lomba Antar Kelas</h3>
+                        <p class="event-date">Selasa, 17 Oktober 2023</p>
+                        <p>Berbagai lomba seru untuk mempererat tali persaudaraan antar siswa, dari futsal hingga debat.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEJARAH SINGKAT (TIMELINE) ==================== -->
+        <section id="history">
+            <div class="container">
+                <h2 class="section-title fade-in">Sejarah Perjalanan Kami</h2>
+                <div class="timeline">
+                    <div class="timeline-item left fade-in">
+                        <div class="timeline-content">
+                            <h3>1998 - Berdiri</h3>
+                            <p>SMAN 1 Ngadiluwih resmi berdiri dengan komitmen menjadi lembaga pendidikan unggulan.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right fade-in">
+                        <div class="timeline-content">
+                            <h3>2008 - Perluasan</h3>
+                            <p>Penambahan ruang kelas baru dan laboratorium untuk mendukung kegiatan belajar mengajar yang lebih baik.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left fade-in">
+                        <div class="timeline-content">
+                            <h3>2018 - Prestasi</h3>
+                            <p>Mencetak berbagai prestasi di tingkat nasional dalam bidang akademik dan non-akademik.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right fade-in">
+                        <div class="timeline-content">
+                            <h3>2023 - Jubileum XXV</h3>
+                            <p>Menjadi sekolah yang adaptif dengan teknologi dan terus melahirkan generasi yang berkarakter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GALERI ==================== -->
+        <section id="gallery">
+            <div class="container">
+                <h2 class="section-title fade-in">Galeri Kegiatan</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop" alt="Kegiatan Siswa"></div>
+                    <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1581078426770-6d336e5de7bf?q=80&w=1932&auto=format&fit=crop" alt="Gedung Sekolah"></div>
+                    <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=2070&auto=format&fit=crop" alt="Perpustakaan"></div>
+                    <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1584627259230-d7b5eb05c07d?q=80&w=2070&auto=format&fit=crop" alt="Olahraga"></div>
+                    <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2070&auto=format&fit=crop" alt="Lab Komputer"></div>
+                    <div class="gallery-item fade-in"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=2070&auto=format&fit=crop" alt="Upacara"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <!-- Ganti '#' dengan link resmi media sosial sekolah -->
+            <div class="social-links">
+                <a href="https://www.facebook.com/smanegeri1ngadiluwih/" target="_blank" rel="noopener noreferrer" title="Kunjungi Facebook Kami"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/smanegeri1ngadiluwih/?igsh=ZDlmbXp1bG8xOTAz#" target="_blank" rel="noopener noreferrer" title="Kunjungi Instagram Kami"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@sman1ngadiluwih677" target="_blank" rel="noopener noreferrer" title="Kunjungi YouTube Kami"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2023 Dies Natalis SMAN 1 NGADILUWIH. All Rights Reserved.</p>
+            <p>Dikembangkan dengan <i class="fas fa-heart" style="color: var(--secondary-color);"></i> oleh Panitia Dies Natalis.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT ---
+
+        // 1. COUNTDOWN TIMER
+        // Set tanggal target untuk countdown (Ganti dengan tanggal puncak acara)
+        const countDownDate = new Date("Oct 18, 2023 19:00:00").getTime();
+
+        const countdownFunction = setInterval(function() {
+            // Get tanggal dan waktu sekarang
+            const now = new Date().getTime();
+            
+            // Hitung jarak antara sekarang dan tanggal target
+            const distance = countDownDate - now;
+            
+            // Perhitungan waktu untuk hari, jam, menit, detik
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Tampilkan hasil di elemen dengan id="days", "hours", dll.
+            document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+            
+            // Jika countdown selesai, tampilkan pesan
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("countdown").innerHTML = "<h2 class='section-title'>Acara Telah Dimulai!</h2>";
+            }
+        }, 1000);
+
+        // 2. ANIMASI SAAT SCROLL (FADE IN)
+        const faders = document.querySelectorAll('.fade-in');
+        const timelineItems = document.querySelectorAll('.timeline-item');
+
+        const appearOptions = {
+            threshold: 0.2, // Animasi mulai saat 20% elemen terlihat
+            rootMargin: "0px 0px -50px 0px" // Memulai animasi sedikit lebih awal
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('show');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Khusus untuk timeline agar animasi berurutan
+        timelineItems.forEach(item => {
+            appearOnScroll.observe(item);
+        });
+
+    </script>
+
+</body>
+</html>
